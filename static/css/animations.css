@@ -1,0 +1,437 @@
+/* Keyframe Animations */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes typingBounce {
+    0%, 80%, 100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(99, 102, 241, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.8);
+    }
+}
+
+/* Animation Classes */
+.animated-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.animated-bounce {
+    animation: bounceIn 0.6s ease-out;
+}
+
+.animated-slide-up {
+    animation: slideInUp 0.4s ease-out;
+}
+
+.animated-slide-down {
+    animation: slideInDown 0.4s ease-out;
+}
+
+.animated-fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.animated-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+.animated-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animated-glow {
+    animation: glow 2s ease-in-out infinite;
+}
+
+/* Message Entry Animations */
+.message {
+    animation: slideInUp 0.3s ease-out;
+}
+
+.bot-message {
+    animation: slideInUp 0.4s ease-out;
+}
+
+.user-message {
+    animation: slideInUp 0.4s ease-out;
+}
+
+/* Welcome Message Animation */
+.welcome-message {
+    animation: bounceIn 0.8s ease-out;
+}
+
+.welcome-message .message-bubble {
+    animation: glow 3s ease-in-out infinite;
+}
+
+/* Button Hover Animations */
+.action-btn, .suggestion-chip, .starter-btn, .send-btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.action-btn:hover, .suggestion-chip:hover, .starter-btn:hover, .send-btn:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Input Focus Animation */
+.input-group {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-group:focus-within {
+    animation: glow 2s ease-in-out;
+}
+
+/* Typing Indicator Animations */
+.typing-indicator {
+    animation: slideInUp 0.3s ease-out;
+}
+
+.dot {
+    animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.dot-1 { animation-delay: -0.32s; }
+.dot-2 { animation-delay: -0.16s; }
+.dot-3 { animation-delay: 0s; }
+
+/* Loading Spinner Animation */
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* Online Indicator Animation */
+.online-indicator {
+    animation: pulse 2s infinite;
+}
+
+/* Quick Suggestions Animation */
+.quick-suggestions {
+    animation: fadeIn 0.5s ease-out 0.3s both;
+}
+
+.suggestion-chip {
+    animation: slideInUp 0.4s ease-out;
+}
+
+.suggestion-chip:nth-child(1) { animation-delay: 0.4s; }
+.suggestion-chip:nth-child(2) { animation-delay: 0.5s; }
+.suggestion-chip:nth-child(3) { animation-delay: 0.6s; }
+.suggestion-chip:nth-child(4) { animation-delay: 0.7s; }
+
+/* Conversation Starter Animations */
+.conversation-starter {
+    animation: fadeIn 0.6s ease-out 0.5s both;
+}
+
+.starter-btn {
+    animation: slideInUp 0.4s ease-out;
+}
+
+.starter-btn:nth-child(1) { animation-delay: 0.6s; }
+.starter-btn:nth-child(2) { animation-delay: 0.7s; }
+.starter-btn:nth-child(3) { animation-delay: 0.8s; }
+
+/* Emoji Picker Animations */
+.emoji-picker {
+    animation: slideInUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.emoji {
+    transition: all 0.2s ease;
+}
+
+.emoji:hover {
+    transform: scale(1.2);
+}
+
+/* Send Button Loading State */
+.send-btn.loading {
+    position: relative;
+    color: transparent;
+}
+
+.send-btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Message Sent Animation */
+.message-sent {
+    animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Error Message Animation */
+.error-message {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Success Animation */
+.success-animation {
+    animation: bounceIn 0.6s ease-out;
+}
+
+/* Floating Action Button */
+.floating-btn {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Progress Bar Animation */
+.progress-bar {
+    animation: slideInUp 0.5s ease-out;
+}
+
+.progress-fill {
+    animation: slideInUp 1s ease-out;
+}
+
+/* Notification Animation */
+.notification {
+    animation: slideInDown 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover Effects with Transforms */
+.hover-lift {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+}
+
+.hover-scale {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+/* Staggered Animations for Lists */
+.stagger-item {
+    animation: slideInUp 0.5s ease-out both;
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0.1s; }
+.stagger-item:nth-child(2) { animation-delay: 0.2s; }
+.stagger-item:nth-child(3) { animation-delay: 0.3s; }
+.stagger-item:nth-child(4) { animation-delay: 0.4s; }
+.stagger-item:nth-child(5) { animation-delay: 0.5s; }
+
+/* Smooth Transitions for Theme Changes */
+.chat-container, .message-bubble, .input-group {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Mobile Optimized Animations */
+@media (max-width: 768px) {
+    .message {
+        animation-duration: 0.2s;
+    }
+    
+    .suggestion-chip, .starter-btn {
+        animation-duration: 0.3s;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Ripple Effect Animation */
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.ripple:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* Gradient Animation */
+.animated-gradient {
+    background: linear-gradient(-45deg, #6366f1, #8b5cf6, #ec4899, #f59e0b);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Text Animation */
+.text-reveal {
+    animation: textReveal 1s ease-out;
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Pulse Ring Animation */
+.pulse-ring {
+    position: relative;
+}
+
+.pulse-ring::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid #6366f1;
+    border-radius: 50%;
+    animation: pulseRing 2s linear infinite;
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}/* animations */

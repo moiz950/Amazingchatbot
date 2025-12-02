@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini AI ChatBot - Smart Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Main Chat Container -->
+    <div class="chat-container">
+        
+        <!-- Header Section with Bot Info -->
+        <header class="chat-header">
+            <div class="header-content">
+                <!-- Animated Bot Avatar -->
+                <div class="bot-avatar animated-pulse">
+                    <i class="fas fa-robot"></i>
+                    <div class="online-indicator"></div>
+                </div>
+                
+                <!-- Bot Information -->
+                <div class="header-text">
+                    <h1 class="bot-name">Gemini AI Assistant</h1>
+                    <div class="bot-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Online - Ready to help</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="header-actions">
+                <!-- Clear History Button -->
+                <button class="action-btn clear-btn" onclick="clearChatHistory()" title="Clear Chat History">
+                    <i class="fas fa-trash-alt"></i>
+                    <span class="btn-tooltip">Clear Chat</span>
+                </button>
+
+                <!-- Theme Toggle Button -->
+                <button class="action-btn theme-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon"></i>
+                    <span class="btn-tooltip">Toggle Theme</span>
+                </button>
+
+                <!-- Info Button -->
+                <button class="action-btn info-btn" onclick="showBotInfo()" title="Bot Information">
+                    <i class="fas fa-info-circle"></i>
+                    <span class="btn-tooltip">Info</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Chat Messages Area -->
+        <main class="chat-messages" id="chatMessages">
+            <!-- Welcome Message -->
+            <div class="message bot-message welcome-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-bubble">
+                        <p class="message-text">👋 Namaste! Main Gemini AI Assistant hoon. 
+                        <br>Mujhse kuch bhi poocho - coding, writing, analysis, ya general knowledge. Main aapki puri help karunga!</p>
+                        
+                        <!-- Quick Suggestions -->
+                        <div class="quick-suggestions">
+                            <button class="suggestion-chip" onclick="insertSuggestion('Python ka basic code sikha do')">
+                                Python Code
+                            </button>
+                            <button class="suggestion-chip" onclick="insertSuggestion('Current weather forecast batao')">
+                                Weather Info
+                            </button>
+                            <button class="suggestion-chip" onclick="insertSuggestion('Latest tech news batao')">
+                                Tech News
+                            </button>
+                            <button class="suggestion-chip" onclick="insertSuggestion('Creative story likho')">
+                                Write Story
+                            </button>
+                        </div>
+                    </div>
+                    <div class="message-meta">
+                        <span class="message-time" id="welcomeTime"></span>
+                        <i class="fas fa-check-double message-status"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample Conversation Starter (Optional) -->
+            <div class="conversation-starter">
+                <p class="starter-text">Try asking me:</p>
+                <div class="starter-options">
+                    <button class="starter-btn" onclick="quickQuestion('What is artificial intelligence?')">
+                        🤖 What is AI?
+                    </button>
+                    <button class="starter-btn" onclick="quickQuestion('How to learn programming?')">
+                        💻 Programming Tips
+                    </button>
+                    <button class="starter-btn" onclick="quickQuestion('Tell me a joke')">
+                        😄 Tell me a joke
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Typing Indicator (Hidden by default) -->
+        <div class="typing-indicator" id="typingIndicator">
+            <div class="typing-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="typing-content">
+                <div class="typing-dots">
+                    <div class="dot dot-1"></div>
+                    <div class="dot dot-2"></div>
+                    <div class="dot dot-3"></div>
+                </div>
+                <span class="typing-text">Gemini is thinking...</span>
+            </div>
+        </div>
+
+        <!-- Chat Input Area -->
+        <footer class="input-container">
+            <div class="input-wrapper">
+                <!-- Message Input with Icons -->
+                <div class="input-group">
+                    <!-- Emoji Picker Button -->
+                    <button class="input-icon emoji-btn" onclick="toggleEmojiPicker()">
+                        <i class="far fa-smile"></i>
+                    </button>
+                    
+                    <!-- Text Input -->
+                    <input type="text" 
+                           id="messageInput" 
+                           placeholder="Type your message here... (Press Enter to send)" 
+                           maxlength="500"
+                           autocomplete="off">
+                    
+                    <!-- Voice Input Button -->
+                    <button class="input-icon voice-btn" onclick="startVoiceInput()">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+
+                <!-- Send Button -->
+                <button id="sendButton" class="send-btn" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                    <span class="send-text">Send</span>
+                </button>
+            </div>
+
+            <!-- Input Footer -->
+            <div class="input-footer">
+                <div class="footer-left">
+                    <span class="char-count">
+                        <span id="charCount">0</span>/500 characters
+                    </span>
+                    <span class="input-hint">
+                        <i class="fas fa-keyboard"></i>
+                        Enter to send • Shift+Enter for new line
+                    </span>
+                </div>
+                
+                <div class="footer-right">
+                    <button class="attachment-btn" onclick="attachFile()">
+                        <i class="fas fa-paperclip"></i>
+                        Attach
+                    </button>
+                </div>
+            </div>
+
+            <!-- Emoji Picker (Hidden by default) -->
+            <div class="emoji-picker" id="emojiPicker">
+                <div class="emoji-category">
+                    <span>Frequently Used</span>
+                    <div class="emoji-grid">
+                        <button class="emoji" onclick="insertEmoji('😊')">😊</button>
+                        <button class="emoji" onclick="insertEmoji('👍')">👍</button>
+                        <button class="emoji" onclick="insertEmoji('❤️')">❤️</button>
+                        <button class="emoji" onclick="insertEmoji('🎉')">🎉</button>
+                        <button class="emoji" onclick="insertEmoji('🤔')">🤔</button>
+                        <button class="emoji" onclick="insertEmoji('😂')">😂</button>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Connecting to Gemini AI...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    
+    <!-- Initialize time for welcome message -->
+    <script>
+        document.getElementById('welcomeTime').textContent = new Date().toLocaleTimeString('en-IN', { 
+            hour: '2-digit', 
+            minute: '2-digit' 
+        });
+    </script>
+</body>
+</html>
